@@ -1,0 +1,247 @@
+k
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Audit System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101827;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #475569;
+            text-align: left;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            color: #a7f3d0;
+        }
+
+        .error {
+            color: #f87171;
+        }
+
+        .success {
+            color: #4ade80;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cybersecurity Audit System</h1>
+
+    <p class="subtitle">
+        Automated Network Scanning and Vulnerability Assessment
+    </p>
+
+    <!-- Scan Form -->
+    <div class="card">
+
+        <h2>Start Security Scan</h2>
+
+        <form method="POST">
+
+            <label>Target IP Address</label>
+
+            <input
+                type="text"
+                name="target"
+                placeholder="Enter target IP (192.168.36.129)"
+                required
+            >
+
+            <button type="submit">Start Full Audit</button>
+
+        </form>
+
+    </div>
+
+    <!-- Error Message -->
+    {% if error %}
+
+    <div class="card">
+        <h2 class="error">Scan Error</h2>
+        <p>{{ error }}</p>
+    </div>
+
+    {% endif %}
+
+    <!-- Nmap Results -->
+    {% if result %}
+
+    <div class="card">
+
+        <h2>Nmap Scan Results</h2>
+
+        <p>Target: {{ result.target }}</p>
+
+        <p>Status: {{ result.status }}</p>
+
+        <p>
+            Open Ports: {{ result.total_open_ports }}
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Port</th>
+                <th>Protocol</th>
+                <th>Service</th>
+                <th>Product</th>
+                <th>Version</th>
+            </tr>
+
+            {% for port in result.open_ports %}
+
+            <tr>
+                <td>{{ port.port }}</td>
+                <td>{{ port.protocol }}</td>
+                <td>{{ port.service }}</td>
+                <td>{{ port.product }}</td>
+                <td>{{ port.version }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+    <!-- WhatWeb Results -->
+    {% if whatweb_result %}
+
+    <div class="card">
+
+        <h2>WhatWeb Technology Detection</h2>
+
+        <pre>{{ whatweb_result }}</pre>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Scan History -->
+    <div class="card">
+
+        <h2>Scan History</h2>
+
+        {% if history %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Target</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Open Ports</th>
+            </tr>
+
+            {% for scan in history %}
+
+            <tr>
+                <td>{{ scan.id }}</td>
+                <td>{{ scan.target }}</td>
+                <td>{{ scan.scan_date }}</td>
+                <td>{{ scan.status }}</td>
+                <td>{{ scan.total_open_ports }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No previous scans found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <p class="subtitle">
+        Cybersecurity Audit System | Academic Project
+    </p>
+
+</div>
+
+</body>
+</html>
+
